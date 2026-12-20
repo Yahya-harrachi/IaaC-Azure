@@ -1,0 +1,50 @@
+#cloud-config
+# vm-web bootstrap (lab). Same content in both security modes, so switching
+# modes never rebuilds the VM.
+package_update: true
+packages:
+  - nginx
+  - curl
+  - jq
+
+write_files:
+  # Public website served by nginx (port 80).
+  - path: /var/www/html/index.html
+    permissions: "0644"
+    content: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head><meta charset="utf-8"><title>Atlas Retail - customer portal (lab)</title></head>
+      <body style="font-family: sans-serif; max-width: 640px; margin: 60px auto;">
+        <h1>Atlas Retail</h1>
+        <p>Customer portal - EHP cloud security lab. All data on this site is fictional.</p>
+        <p>Status: online</p>
+        <!-- TODO before go-live: deployment notes + on-call SSH key are still in
+             ${public_storage}.blob.core.windows.net/backups (move them!) -->
+      </body>
+      </html>
+
+  # App runtime config. The app authenticates with its managed identity
+  # (id-web) through IMDS, so no Azure credentials are written on disk.
+  - path: /opt/webapp/app.env
+    permissions: "0644"
+    content: |
+      AZURE_SUBSCRIPTION_ID=${subscription_id}
+      AZURE_RESOURCE_GROUP=${resource_group}
+      AZURE_CLIENT_ID=${client_id}
+      DATA_STORAGE_ACCOUNT=${data_storage_account}
+      DATA_CONTAINER=customers
+      SQL_SERVER=${sql_server_fqdn}
+      SQL_DATABASE=appdb
+      # auth: managed identity via IMDS (169.254.169.254)
+
+  - path: /opt/webapp/README.txt
+    permissions: "0644"
+    content: |
+      Atlas Retail web server (EHP cloud security lab).
+      - website: nginx, /var/www/html
+      - data: blob container "customers" + Azure SQL database "appdb"
+      - maintenance: ops attach identity id-automation for the maintenance window
+
+runcmd:
+  - systemctl enable --now nginx

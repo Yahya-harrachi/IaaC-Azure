@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5E5E5E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="24" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#2C2C2C">Azure lab architecture</text>
+  <text x="40" y="72" font-size="14" fill="#5E5E5E">Subscription: Azure for Students · single resource group · region francecentral · deployed with Terraform</text>
+
+  <!-- Resource group -->
+  <rect x="320" y="100" width="840" height="630" rx="22" fill="#F7F7F7" stroke="#878787" stroke-width="1"/>
+  <text x="344" y="130" font-size="17" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#2C2C2C">Resource group: Ethical-Hacking-Project</text>
+
+  <!-- VNet -->
+  <rect x="345" y="160" width="360" height="290" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <text x="365" y="186" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#085041">VNet vnet-ehp · 10.20.0.0/16</text>
+  <rect x="365" y="200" width="320" height="230" rx="10" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="383" y="224" font-size="14" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#085041">Subnet snet-web · 10.20.1.0/24</text>
+  <text x="383" y="243" font-size="13" fill="#0F6E56">NSG nsg-web attached</text>
+  <rect x="390" y="260" width="270" height="72" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="525" y="290" font-size="16" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#085041" text-anchor="middle">VM vm-web</text>
+  <text x="525" y="312" font-size="13" fill="#0F6E56" text-anchor="middle">Ubuntu 24.04 · Standard_B2ats_v2</text>
+  <rect x="390" y="350" width="270" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="525" y="376" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#085041" text-anchor="middle">NIC + public IP</text>
+  <text x="525" y="396" font-size="13" fill="#0F6E56" text-anchor="middle">Standard SKU, static</text>
+
+  <!-- Identities & automation -->
+  <rect x="345" y="475" width="360" height="235" rx="14" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+  <text x="365" y="501" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#633806">Managed identities</text>
+  <rect x="365" y="518" width="155" height="76" rx="8" fill="#FFFFFF" stroke="#854F0B"/>
+  <text x="442" y="546" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#633806" text-anchor="middle">id-web</text>
+  <text x="442" y="566" font-size="12" fill="#854F0B" text-anchor="middle">user-assigned MI</text>
+  <text x="442" y="583" font-size="12" fill="#854F0B" text-anchor="middle">attached to vm-web</text>
+  <rect x="530" y="518" width="155" height="76" rx="8" fill="#FFFFFF" stroke="#854F0B"/>
+  <text x="607" y="546" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#633806" text-anchor="middle">id-automation</text>
+  <text x="607" y="566" font-size="12" fill="#854F0B" text-anchor="middle">user-assigned MI</text>
+  <text x="607" y="583" font-size="12" fill="#854F0B" text-anchor="middle">maintenance identity</text>
+  <rect x="365" y="610" width="155" height="76" rx="8" fill="#FFFFFF" stroke="#854F0B"/>
+  <text x="442" y="638" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#633806" text-anchor="middle">id-helpdesk</text>
+  <text x="442" y="658" font-size="12" fill="#854F0B" text-anchor="middle">user-assigned MI</text>
+  <text x="442" y="675" font-size="12" fill="#854F0B" text-anchor="middle">vulnerable mode only</text>
+  <rect x="530" y="610" width="155" height="76" rx="8" fill="#FFFFFF" stroke="#854F0B"/>
+  <text x="607" y="638" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#633806" text-anchor="middle">Maintenance window</text>
+  <text x="607" y="658" font-size="12" fill="#854F0B" text-anchor="middle">id-automation attached</text>
+  <text x="607" y="675" font-size="12" fill="#854F0B" text-anchor="middle">to vm-web, then removed</text>
+
+  <!-- Data -->
+  <rect x="730" y="160" width="405" height="290" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+  <text x="750" y="186" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#3C3489">Data and secrets</text>
+  <rect x="750" y="196" width="365" height="54" rx="8" fill="#FFFFFF" stroke="#534AB7"/>
+  <text x="768" y="218" font-size="15" fill="#3C3489">Storage stehppub* · container backups</text>
+  <text x="768" y="238" font-size="13" fill="#534AB7">Public storage: deploy notes, leaked SSH key</text>
+  <rect x="750" y="258" width="365" height="54" rx="8" fill="#FFFFFF" stroke="#534AB7"/>
+  <text x="768" y="280" font-size="15" fill="#3C3489">Storage stehpdata* · container customers</text>
+  <text x="768" y="300" font-size="13" fill="#534AB7">Private storage: fake customer data (CSV)</text>
+  <rect x="750" y="320" width="365" height="54" rx="8" fill="#FFFFFF" stroke="#534AB7"/>
+  <text x="768" y="342" font-size="15" fill="#3C3489">Key Vault kv-ehp-*</text>
+  <text x="768" y="362" font-size="13" fill="#534AB7">Secrets: storage + SQL credentials, API key</text>
+  <rect x="750" y="382" width="365" height="54" rx="8" fill="#FFFFFF" stroke="#534AB7"/>
+  <text x="768" y="404" font-size="15" fill="#3C3489">Azure SQL sql-ehp-* · database appdb</text>
+  <text x="768" y="424" font-size="13" fill="#534AB7">Free offer · firewall open to all (vulnerable)</text>
+
+  <!-- Monitoring -->
+  <rect x="730" y="475" width="405" height="235" rx="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+  <text x="750" y="501" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#0C447C">Monitoring and governance</text>
+  <rect x="750" y="518" width="365" height="56" rx="8" fill="#FFFFFF" stroke="#185FA5"/>
+  <text x="768" y="542" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#0C447C">Log Analytics law-ehp</text>
+  <text x="768" y="562" font-size="13" fill="#185FA5">Diagnostic logs: Key Vault, storage, SQL audit</text>
+  <rect x="750" y="584" width="365" height="56" rx="8" fill="#FFFFFF" stroke="#185FA5"/>
+  <text x="768" y="608" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#0C447C">Activity log alert</text>
+  <text x="768" y="628" font-size="13" fill="#185FA5">Fires on roleAssignments/write in the RG</text>
+  <rect x="750" y="650" width="365" height="48" rx="8" fill="#FFFFFF" stroke="#185FA5"/>
+  <text x="768" y="680" font-size="15" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#0C447C">Budget alert on the resource group</text>
+
+  <!-- External actors -->
+  <rect x="40" y="150" width="230" height="96" rx="10" fill="#FCEBEB" stroke="#A32D2D"/>
+  <text x="155" y="186" font-size="17" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#791F1F" text-anchor="middle">Attacker</text>
+  <text x="155" y="208" font-size="13" fill="#A32D2D" text-anchor="middle">Internet, no credentials</text>
+  <text x="155" y="226" font-size="13" fill="#A32D2D" text-anchor="middle">anonymous HTTPS + SSH</text>
+
+  <rect x="40" y="430" width="230" height="230" rx="10" fill="#EFEFEF" stroke="#5E5E5E"/>
+  <text x="155" y="462" font-size="17" font-family="Helvetica-Bold, Helvetica, Arial, sans-serif" font-weight="bold" fill="#2C2C2C" text-anchor="middle">Auditor laptop</text>
+  <text x="62" y="494" font-size="14" fill="#444444">• Terraform (azurerm v4)</text>
+  <text x="62" y="520" font-size="14" fill="#444444">• Azure CLI + Resource Graph</text>
+  <text x="62" y="546" font-size="14" fill="#444444">• Prowler (automated audit)</text>
+  <text x="62" y="572" font-size="14" fill="#444444">• sqlcmd (seed, pentest)</text>
+  <text x="62" y="598" font-size="14" fill="#444444">• curl · ssh (manual pentest)</text>
+  <text x="62" y="624" font-size="14" fill="#444444">• Audit write-ups (audit/)</text>
+
+  <!-- Arrows -->
+  <path d="M270 175 H300 V146 H930 V194" fill="none" stroke="#A32D2D" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="745" y="140" font-size="13" fill="#A32D2D">1 · anonymous blob listing</text>
+  <path d="M270 220 H300 V296 H388" fill="none" stroke="#A32D2D" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="290" y="282" font-size="13" fill="#A32D2D" text-anchor="end">2 · SSH :22</text>
+  <path d="M270 545 H318" fill="none" stroke="#5E5E5E" stroke-width="2"/>
+  <text x="276" y="535" font-size="12" fill="#5E5E5E">ARM</text>
+
+  <polygon points="923,185 937,185 930,195" fill="#A32D2D"/>
+  <polygon points="379,289 379,303 389,296" fill="#A32D2D"/>
+  <polygon points="309,538 309,552 319,545" fill="#5E5E5E"/>
+  <!-- Legend -->
+  <line x1="40" y1="760" x2="80" y2="760" stroke="#A32D2D" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="90" y="765" font-size="13" fill="#444444">Attack entry points (vulnerable mode)</text>
+  <line x1="350" y1="760" x2="390" y2="760" stroke="#5E5E5E" stroke-width="2"/>
+  <text x="400" y="765" font-size="13" fill="#444444">Deployment and audit from the laptop</text>
+  <text x="1160" y="765" font-size="13" fill="#185FA5" text-anchor="end">Blue zone: hardened mode only (except budget)</text>
+</svg>

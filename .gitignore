@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+
+# Lab secrets (generated SSH key, etc.)
+.secrets/
+
+# Audit / attack outputs
+reports/
+
+.DS_Store

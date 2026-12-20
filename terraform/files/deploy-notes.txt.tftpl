@@ -1,0 +1,13 @@
+DEPLOYMENT NOTES - web server (do not share)
+============================================
+
+Server      : vm-web
+Public IP   : ${vm_ip}
+SSH user    : ${admin_username}
+SSH key     : keys/id_rsa_webadmin   (same container, copied here for the on-call team)
+
+The VM uses a managed identity, so no Azure credentials are stored on it.
+Maintenance: attach the identity id-automation to vm-web, run the scripts
+with "az login --identity --client-id <id-automation>", then detach it.
+
+TODO: remove the key from this container after the migration.

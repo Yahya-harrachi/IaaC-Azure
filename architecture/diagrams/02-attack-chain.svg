@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="540" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="24" fill="#2C2C2C">Attack chain in vulnerable mode</text>
+  <text x="40" y="72" font-size="14" fill="#5E5E5E">From an anonymous internet user to full control of the resource group, mapped to MITRE ATT&amp;CK (cloud)</text>
+
+  <!-- Row 1: initial access -->
+  <rect x="40" y="100" width="340" height="130" rx="10" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="60" y="132" font-size="17" fill="#712B13">1 · Anonymous blob listing</text>
+  <text x="60" y="158" font-size="13" fill="#993C1D">GET ?restype=container&amp;comp=list</text>
+  <text x="60" y="180" font-size="13" fill="#993C1D">Finds id_rsa_webadmin + deploy-notes.txt</text>
+  <text x="60" y="212" font-size="12" fill="#5E5E5E">T1530 · Data from cloud storage</text>
+
+  <rect x="430" y="100" width="340" height="130" rx="10" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="450" y="132" font-size="17" fill="#712B13">2 · SSH into vm-web</text>
+  <text x="450" y="158" font-size="13" fill="#993C1D">NSG allows port 22 from 0.0.0.0/0</text>
+  <text x="450" y="180" font-size="13" fill="#993C1D">Logs in with the leaked private key</text>
+  <text x="450" y="212" font-size="12" fill="#5E5E5E">T1021.004 · Remote services: SSH</text>
+
+  <rect x="820" y="100" width="340" height="130" rx="10" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="840" y="132" font-size="17" fill="#712B13">3 · IMDS token theft</text>
+  <text x="840" y="158" font-size="13" fill="#993C1D">curl 169.254.169.254/metadata/identity</text>
+  <text x="840" y="180" font-size="13" fill="#993C1D">Gets an ARM access token for id-web</text>
+  <text x="840" y="212" font-size="12" fill="#5E5E5E">T1552.005 · Cloud instance metadata API</text>
+
+  <!-- Row 2: escalation and impact (right to left) -->
+  <rect x="820" y="310" width="340" height="130" rx="10" fill="#FCEBEB" stroke="#A32D2D"/>
+  <text x="840" y="342" font-size="17" fill="#791F1F">4 · Abuse WebOps custom role</text>
+  <text x="840" y="368" font-size="13" fill="#A32D2D">VM write + identity assign allowed</text>
+  <text x="840" y="390" font-size="13" fill="#A32D2D">Attaches id-automation to vm-web</text>
+  <text x="840" y="422" font-size="12" fill="#5E5E5E">T1098.001 · Additional cloud credentials</text>
+
+  <rect x="430" y="310" width="340" height="130" rx="10" fill="#FCEBEB" stroke="#A32D2D"/>
+  <text x="450" y="342" font-size="17" fill="#791F1F">5 · IMDS token as id-automation</text>
+  <text x="450" y="368" font-size="13" fill="#A32D2D">id-automation is Owner on the RG</text>
+  <text x="450" y="390" font-size="13" fill="#A32D2D">Grants Owner to id-web (persistence)</text>
+  <text x="450" y="422" font-size="12" fill="#5E5E5E">T1098.003 · Additional cloud roles</text>
+
+  <rect x="40" y="310" width="340" height="130" rx="10" fill="#FCEBEB" stroke="#A32D2D"/>
+  <text x="60" y="342" font-size="17" fill="#791F1F">6 · Resource group takeover</text>
+  <text x="60" y="368" font-size="13" fill="#A32D2D">Key Vault secrets, storage keys, SQL password</text>
+  <text x="60" y="390" font-size="13" fill="#A32D2D">Dumps customers.csv and the appdb database</text>
+  <text x="60" y="422" font-size="12" fill="#5E5E5E">TA0010 · Exfiltration</text>
+
+  <!-- Arrows -->
+  <line x1="380" y1="165" x2="420" y2="165" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="418,158 418,172 429,165" fill="#5E5E5E"/>
+  <line x1="770" y1="165" x2="810" y2="165" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="808,158 808,172 819,165" fill="#5E5E5E"/>
+  <line x1="990" y1="230" x2="990" y2="300" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="983,298 997,298 990,309" fill="#5E5E5E"/>
+  <line x1="820" y1="375" x2="780" y2="375" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="782,368 782,382 771,375" fill="#5E5E5E"/>
+  <line x1="430" y1="375" x2="390" y2="375" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="392,368 392,382 381,375" fill="#5E5E5E"/>
+
+  <!-- Footer -->
+  <text x="40" y="478" font-size="14" fill="#3B6D11">Hardened mode breaks every link: no public blob, SSH only from the admin IP, id-web cannot modify the VM,</text>
+  <text x="40" y="498" font-size="14" fill="#3B6D11">id-automation is scoped to the VM only, and any role assignment triggers an alert.</text>
+  <rect x="40" y="514" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="62" y="526" font-size="13" fill="#444444">Initial access</text>
+  <rect x="180" y="514" width="14" height="14" rx="3" fill="#FCEBEB" stroke="#A32D2D"/>
+  <text x="202" y="526" font-size="13" fill="#444444">Privilege escalation and impact</text>
+</svg>

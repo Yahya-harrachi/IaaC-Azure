@@ -1,0 +1,16 @@
+customer_id,full_name,email,phone,city,plan,monthly_spend_mad
+C-1001,Lina Ouardi,lina.ouardi@example.com,+212 600-000-101,Casablanca,premium,420
+C-1002,Karim Bennis,karim.bennis@example.com,+212 600-000-102,Rabat,standard,180
+C-1003,Salma Idrissi,salma.idrissi@example.com,+212 600-000-103,Marrakech,premium,510
+C-1004,Omar Tazi,omar.tazi@example.com,+212 600-000-104,Fes,basic,90
+C-1005,Nadia El Fassi,nadia.elfassi@example.com,+212 600-000-105,Tangier,standard,230
+C-1006,Youssef Amrani,youssef.amrani@example.com,+212 600-000-106,Agadir,premium,475
+C-1007,Imane Chraibi,imane.chraibi@example.com,+212 600-000-107,Casablanca,basic,75
+C-1008,Hamza Berrada,hamza.berrada@example.com,+212 600-000-108,Meknes,standard,205
+C-1009,Rim Lahlou,rim.lahlou@example.com,+212 600-000-109,Oujda,premium,390
+C-1010,Mehdi Sqalli,mehdi.sqalli@example.com,+212 600-000-110,Kenitra,basic,60
+C-1011,Aya Benjelloun,aya.benjelloun@example.com,+212 600-000-111,Rabat,premium,530
+C-1012,Anas Kettani,anas.kettani@example.com,+212 600-000-112,Tetouan,standard,160
+C-1013,Sara Alaoui,sara.alaoui@example.com,+212 600-000-113,Casablanca,standard,215
+C-1014,Reda Filali,reda.filali@example.com,+212 600-000-114,El Jadida,basic,85
+C-1015,Hiba Naciri,hiba.naciri@example.com,+212 600-000-115,Marrakech,premium,445

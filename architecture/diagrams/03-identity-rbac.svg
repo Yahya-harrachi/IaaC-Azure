@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="640" fill="#FFFFFF"/>
+  <text x="40" y="48" font-size="24" fill="#2C2C2C">Identities and RBAC: vulnerable vs hardened</text>
+  <text x="40" y="72" font-size="14" fill="#5E5E5E">All identities are managed identities (no Entra ID users needed) · all scopes stay inside the resource group</text>
+
+  <!-- Vulnerable panel -->
+  <rect x="40" y="100" width="545" height="480" rx="14" fill="#FFFFFF" stroke="#A32D2D"/>
+  <path d="M40 150 V114 Q40 100 54 100 H571 Q585 100 585 114 V150 Z" fill="#FCEBEB" stroke="#A32D2D"/>
+  <text x="312" y="132" font-size="18" fill="#791F1F" text-anchor="middle">security_mode = "vulnerable"</text>
+
+  <!-- Hardened panel -->
+  <rect x="615" y="100" width="545" height="480" rx="14" fill="#FFFFFF" stroke="#3B6D11"/>
+  <path d="M615 150 V114 Q615 100 629 100 H1146 Q1160 100 1160 114 V150 Z" fill="#EAF3DE" stroke="#3B6D11"/>
+  <text x="887" y="132" font-size="18" fill="#27500A" text-anchor="middle">security_mode = "hardened"</text>
+
+  <!-- Rows: identity boxes (left panel x=60, right panel x=635) -->
+  <g font-size="15" fill="#633806" text-anchor="middle">
+    <rect x="60" y="170" width="150" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B"/><text x="135" y="214">id-web</text>
+    <rect x="60" y="270" width="150" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B"/><text x="135" y="314">id-automation</text>
+    <rect x="60" y="370" width="150" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B"/><text x="135" y="414">id-helpdesk</text>
+    <rect x="60" y="470" width="150" height="76" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/><text x="135" y="514" fill="#2C2C2C">Terraform user</text>
+    <rect x="635" y="170" width="150" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B"/><text x="710" y="214">id-web</text>
+    <rect x="635" y="270" width="150" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B"/><text x="710" y="314">id-automation</text>
+    <rect x="635" y="370" width="150" height="76" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-dasharray="5 4"/><text x="710" y="414" fill="#878787">id-helpdesk</text>
+    <rect x="635" y="470" width="150" height="76" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/><text x="710" y="514" fill="#2C2C2C">Terraform user</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#5E5E5E" stroke-width="2">
+    <line x1="210" y1="208" x2="232" y2="208"/><line x1="210" y1="308" x2="232" y2="308"/>
+    <line x1="210" y1="408" x2="232" y2="408"/><line x1="210" y1="508" x2="232" y2="508"/>
+    <line x1="785" y1="208" x2="807" y2="208"/><line x1="785" y1="308" x2="807" y2="308"/>
+    <line x1="785" y1="508" x2="807" y2="508"/>
+  </g>
+  <g fill="#5E5E5E">
+    <polygon points="230,201 230,215 240,208"/><polygon points="230,301 230,315 240,308"/>
+    <polygon points="230,401 230,415 240,408"/><polygon points="230,501 230,515 240,508"/>
+    <polygon points="805,201 805,215 815,208"/><polygon points="805,301 805,315 815,308"/>
+    <polygon points="805,501 805,515 815,508"/>
+  </g>
+  <line x1="785" y1="408" x2="815" y2="408" stroke="#B3B3B3" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- Vulnerable roles -->
+  <rect x="242" y="170" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#A32D2D"/>
+  <text x="258" y="198" font-size="15" fill="#791F1F">WebOps (custom) + Key Vault Get/List</text>
+  <text x="258" y="222" font-size="13" fill="#A32D2D">*/read, VM write + identity assign · scope: RG</text>
+  <rect x="242" y="270" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#A32D2D"/>
+  <text x="258" y="298" font-size="15" fill="#791F1F">Owner</text>
+  <text x="258" y="322" font-size="13" fill="#A32D2D">scope: whole resource group</text>
+  <rect x="242" y="370" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#A32D2D"/>
+  <text x="258" y="398" font-size="15" fill="#791F1F">Helpdesk (custom)</text>
+  <text x="258" y="422" font-size="13" fill="#A32D2D">roleAssignments/write · scope: RG</text>
+  <rect x="242" y="470" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#5E5E5E"/>
+  <text x="258" y="498" font-size="15" fill="#2C2C2C">Owner + Storage Blob Data Contributor</text>
+  <text x="258" y="522" font-size="13" fill="#5E5E5E">deploys the lab · scope: RG</text>
+
+  <!-- Hardened roles -->
+  <rect x="817" y="170" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#3B6D11"/>
+  <text x="833" y="198" font-size="15" fill="#27500A">Blob Data Reader + KV Secrets User</text>
+  <text x="833" y="222" font-size="13" fill="#3B6D11">scope: 1 container + 1 secret only</text>
+  <rect x="817" y="270" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#3B6D11"/>
+  <text x="833" y="298" font-size="15" fill="#27500A">Virtual Machine Contributor</text>
+  <text x="833" y="322" font-size="13" fill="#3B6D11">scope: vm-web only</text>
+  <rect x="817" y="370" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-dasharray="5 4"/>
+  <text x="833" y="398" font-size="15" fill="#878787">Removed</text>
+  <text x="833" y="422" font-size="13" fill="#878787">identity and custom role deleted</text>
+  <rect x="817" y="470" width="323" height="76" rx="8" fill="#FFFFFF" stroke="#5E5E5E"/>
+  <text x="833" y="498" font-size="15" fill="#2C2C2C">Owner + data-plane roles</text>
+  <text x="833" y="522" font-size="13" fill="#5E5E5E">Blob Data Contributor, KV Secrets Officer</text>
+
+  <text x="40" y="612" font-size="14" fill="#444444">Least privilege: each identity keeps only the actions and the scope its job needs; dangerous permissions (Owner, roleAssignments/write) are removed.</text>
+</svg>

@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1070" viewBox="0 0 1600 1070" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1600" height="1070" fill="#FFFFFF"/>
+  <text x="40" y="50" font-size="28" fill="#1B1B1B">Azure infrastructure of the lab</text>
+  <text x="40" y="78" font-size="15" fill="#5E5E5E">Every resource deployed by Terraform in the resource group Ethical-Hacking-Project (France Central)</text>
+
+  <!-- ===================== Internet zone ===================== -->
+  <rect x="40" y="110" width="230" height="640" rx="16" fill="#F7F7F7" stroke="#B3B3B3" stroke-dasharray="8 5"/>
+  <g transform="translate(70,138)">
+    <path d="M-14 8 H16 A9 9 0 0 0 14 -9 A12 12 0 0 0 -8 -12 A9 9 0 0 0 -14 8 Z" fill="#B3B3B3"/>
+  </g>
+  <text x="94" y="144" font-size="16" fill="#444444">Internet</text>
+
+  <!-- Attacker -->
+  <g transform="translate(155,245)">
+    <circle cx="0" cy="-14" r="15" fill="#A32D2D"/>
+    <path d="M-28 30 C-28 6 -14 2 0 2 C14 2 28 6 28 30 Z" fill="#A32D2D"/>
+    <rect x="-13" y="-18" width="26" height="7" rx="3" fill="#1B1B1B"/>
+  </g>
+  <text x="155" y="302" font-size="16" fill="#791F1F" text-anchor="middle">Attacker</text>
+  <text x="155" y="321" font-size="13" fill="#A32D2D" text-anchor="middle">no credentials</text>
+  <text x="155" y="338" font-size="13" fill="#A32D2D" text-anchor="middle">HTTP/S, SSH :22, SQL :1433</text>
+
+  <!-- Admin laptop -->
+  <g transform="translate(155,555)">
+    <rect x="-34" y="-26" width="68" height="44" rx="4" fill="#444444"/>
+    <rect x="-29" y="-21" width="58" height="34" rx="2" fill="#B5D4F4"/>
+    <path d="M-44 20 H44 L38 30 H-38 Z" fill="#878787"/>
+  </g>
+  <text x="155" y="612" font-size="16" fill="#2C2C2C" text-anchor="middle">Admin / auditor laptop</text>
+  <text x="155" y="631" font-size="13" fill="#5E5E5E" text-anchor="middle">Terraform · az CLI</text>
+  <text x="155" y="648" font-size="13" fill="#5E5E5E" text-anchor="middle">Prowler · sqlcmd</text>
+  <text x="155" y="665" font-size="13" fill="#5E5E5E" text-anchor="middle">manual pentest</text>
+
+  <!-- Entra ID -->
+  <rect x="40" y="780" width="230" height="200" rx="16" fill="#EEF6FD" stroke="#0078D4"/>
+  <g transform="translate(155,840)">
+    <polygon points="0,-30 30,14 0,30" fill="#0078D4"/>
+    <polygon points="0,-30 -30,14 0,30" fill="#50A6EE"/>
+    <polygon points="-30,14 0,30 30,14 0,2" fill="#005BA1" opacity="0.6"/>
+  </g>
+  <text x="155" y="898" font-size="16" fill="#0C447C" text-anchor="middle">Microsoft Entra ID</text>
+  <text x="155" y="917" font-size="13" fill="#185FA5" text-anchor="middle">issues access tokens</text>
+  <text x="155" y="934" font-size="13" fill="#185FA5" text-anchor="middle">school tenant</text>
+  <text x="155" y="951" font-size="13" fill="#185FA5" text-anchor="middle">(out of audit scope)</text>
+
+  <!-- ===================== Subscription / RG ===================== -->
+  <rect x="300" y="110" width="1260" height="890" rx="16" fill="#FFFFFF" stroke="#0078D4" stroke-width="1.5"/>
+  <g transform="translate(326,132)">
+    <rect x="-10" y="-9" width="20" height="18" rx="3" fill="#EF9F27"/>
+    <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+  </g>
+  <text x="344" y="138" font-size="16" fill="#0C447C">Subscription · Azure for Students</text>
+  <text x="1540" y="138" font-size="14" fill="#185FA5" text-anchor="end">Region · France Central</text>
+
+  <rect x="320" y="152" width="1220" height="828" rx="14" fill="#F8FAFC" stroke="#878787"/>
+  <g transform="translate(344,186)">
+    <rect x="-11" y="-9" width="22" height="18" rx="2" fill="none" stroke="#0078D4" stroke-width="2"/>
+    <rect x="-7" y="-5" width="14" height="10" fill="#B5D4F4"/>
+  </g>
+  <text x="364" y="192" font-size="16" fill="#2C2C2C">Resource group · Ethical-Hacking-Project</text>
+
+  <!-- ===================== VNet / subnet ===================== -->
+  <rect x="440" y="210" width="500" height="410" rx="12" fill="#EEF6FD" stroke="#0078D4"/>
+  <g transform="translate(470,240)">
+    <polyline points="-10,-9 -18,0 -10,9" fill="none" stroke="#0078D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="10,-9 18,0 10,9" fill="none" stroke="#0078D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-5" cy="0" r="2.6" fill="#3B6D11"/><circle cx="0" cy="0" r="2.6" fill="#3B6D11"/><circle cx="5" cy="0" r="2.6" fill="#3B6D11"/>
+  </g>
+  <text x="496" y="238" font-size="15" fill="#0C447C">Virtual network · vnet-ehp</text>
+  <text x="496" y="256" font-size="13" fill="#185FA5">10.20.0.0/16</text>
+
+  <rect x="460" y="272" width="460" height="328" rx="10" fill="#FFFFFF" stroke="#0078D4" stroke-dasharray="6 4"/>
+  <text x="478" y="298" font-size="14" fill="#0C447C">Subnet · snet-web · 10.20.1.0/24</text>
+
+  <!-- NSG -->
+  <g transform="translate(880,312)">
+    <path d="M0 -24 L20 -16 V0 C20 14 10 21 0 25 C-10 21 -20 14 -20 0 V-16 Z" fill="#0078D4"/>
+    <path d="M-8 0 L-2 7 L9 -6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="880" y="354" font-size="13" fill="#0C447C" text-anchor="middle">NSG</text>
+  <text x="880" y="370" font-size="12" fill="#185FA5" text-anchor="middle">nsg-web</text>
+
+  <!-- NIC -->
+  <g transform="translate(530,420)">
+    <rect x="-28" y="-20" width="56" height="40" rx="4" fill="#0078D4"/>
+    <rect x="-20" y="-12" width="10" height="10" fill="#B5D4F4"/>
+    <rect x="-5" y="-12" width="10" height="10" fill="#B5D4F4"/>
+    <rect x="10" y="-12" width="10" height="10" fill="#B5D4F4"/>
+    <rect x="-20" y="6" width="40" height="5" rx="2" fill="#005BA1"/>
+  </g>
+  <text x="530" y="464" font-size="14" fill="#0C447C" text-anchor="middle">NIC</text>
+  <text x="530" y="481" font-size="12" fill="#185FA5" text-anchor="middle">nic-vm-web</text>
+
+  <!-- VM -->
+  <g transform="translate(700,416)">
+    <rect x="-36" y="-28" width="72" height="46" rx="4" fill="#0078D4"/>
+    <rect x="-30" y="-22" width="60" height="34" rx="2" fill="#50E6FF"/>
+    <rect x="-6" y="18" width="12" height="8" fill="#005BA1"/>
+    <rect x="-20" y="26" width="40" height="5" rx="2" fill="#005BA1"/>
+  </g>
+  <text x="700" y="470" font-size="15" fill="#0C447C" text-anchor="middle">Virtual machine · vm-web</text>
+  <text x="700" y="488" font-size="12" fill="#185FA5" text-anchor="middle">Ubuntu 24.04 · B2ats_v2 · nginx :80</text>
+  <text x="700" y="504" font-size="12" fill="#854F0B" text-anchor="middle">identity: id-web</text>
+
+  <!-- Disk -->
+  <g transform="translate(860,420)">
+    <rect x="-20" y="-16" width="40" height="32" fill="#0078D4"/>
+    <ellipse cx="0" cy="16" rx="20" ry="7" fill="#0078D4"/>
+    <ellipse cx="0" cy="-16" rx="20" ry="7" fill="#50E6FF"/>
+  </g>
+  <text x="860" y="464" font-size="14" fill="#0C447C" text-anchor="middle">OS disk</text>
+  <text x="860" y="481" font-size="12" fill="#185FA5" text-anchor="middle">64 GB SSD (P6)</text>
+
+  <!-- IMDS -->
+  <rect x="615" y="532" width="170" height="52" rx="6" fill="#F7F7F7" stroke="#878787"/>
+  <text x="700" y="553" font-size="13" fill="#2C2C2C" text-anchor="middle">IMDS endpoint</text>
+  <text x="700" y="571" font-size="12" fill="#5E5E5E" text-anchor="middle">169.254.169.254 (tokens)</text>
+
+  <!-- Public IP (outside the VNet) -->
+  <g transform="translate(378,420)">
+    <circle r="24" fill="#EAF3DE" stroke="#3B6D11" stroke-width="2"/>
+    <ellipse rx="10" ry="24" fill="none" stroke="#3B6D11" stroke-width="1.5"/>
+    <line x1="-24" y1="0" x2="24" y2="0" stroke="#3B6D11" stroke-width="1.5"/>
+    <line x1="-20" y1="-12" x2="20" y2="-12" stroke="#3B6D11" stroke-width="1"/>
+    <line x1="-20" y1="12" x2="20" y2="12" stroke="#3B6D11" stroke-width="1"/>
+  </g>
+  <text x="378" y="464" font-size="14" fill="#27500A" text-anchor="middle">Public IP</text>
+  <text x="378" y="481" font-size="12" fill="#3B6D11" text-anchor="middle">pip-vm-web</text>
+  <text x="378" y="497" font-size="12" fill="#3B6D11" text-anchor="middle">static</text>
+
+  <!-- ===================== Storage & secrets ===================== -->
+  <rect x="970" y="210" width="550" height="410" rx="12" fill="#F3F2FE" stroke="#534AB7"/>
+  <text x="1060" y="238" font-size="15" fill="#3C3489">Storage and secrets</text>
+
+  <g transform="translate(1030,282)">
+    <rect x="-30" y="-24" width="60" height="48" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="2"/>
+    <rect x="-30" y="-24" width="60" height="12" rx="3" fill="#0F6E56"/>
+    <line x1="-24" y1="-2" x2="24" y2="-2" stroke="#1D9E75" stroke-width="4"/>
+    <line x1="-24" y1="8" x2="24" y2="8" stroke="#1D9E75" stroke-width="4"/>
+    <line x1="-24" y1="18" x2="24" y2="18" stroke="#1D9E75" stroke-width="4"/>
+  </g>
+  <text x="1075" y="268" font-size="15" fill="#3C3489">Storage account · stehppub*</text>
+  <text x="1075" y="287" font-size="13" fill="#A32D2D">container backups · anonymous read (vulnerable)</text>
+  <text x="1075" y="305" font-size="13" fill="#534AB7">deploy-notes.txt, keys/id_rsa_webadmin</text>
+
+  <g transform="translate(1030,368)">
+    <rect x="-30" y="-24" width="60" height="48" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="2"/>
+    <rect x="-30" y="-24" width="60" height="12" rx="3" fill="#0F6E56"/>
+    <line x1="-24" y1="-2" x2="24" y2="-2" stroke="#1D9E75" stroke-width="4"/>
+    <line x1="-24" y1="8" x2="24" y2="8" stroke="#1D9E75" stroke-width="4"/>
+    <line x1="-24" y1="18" x2="24" y2="18" stroke="#1D9E75" stroke-width="4"/>
+  </g>
+  <text x="1075" y="354" font-size="15" fill="#3C3489">Storage account · stehpdata*</text>
+  <text x="1075" y="373" font-size="13" fill="#534AB7">container customers · private</text>
+  <text x="1075" y="391" font-size="13" fill="#534AB7">customers.csv (fake customer data)</text>
+
+  <g transform="translate(1030,454)">
+    <circle r="27" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+    <circle cx="-8" cy="0" r="9" fill="none" stroke="#854F0B" stroke-width="4"/>
+    <line x1="1" y1="0" x2="19" y2="0" stroke="#854F0B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="13" y1="0" x2="13" y2="8" stroke="#854F0B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="19" y1="0" x2="19" y2="6" stroke="#854F0B" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="1075" y="440" font-size="15" fill="#3C3489">Key Vault · kv-ehp-*</text>
+  <text x="1075" y="459" font-size="13" fill="#534AB7">secrets: storage + SQL credentials, API key</text>
+  <text x="1075" y="477" font-size="13" fill="#534AB7">access policies (vulnerable) / RBAC (hardened)</text>
+
+  <g transform="translate(1030,544)">
+    <rect x="-24" y="-18" width="48" height="36" fill="#0078D4"/>
+    <ellipse cx="0" cy="18" rx="24" ry="8" fill="#0078D4"/>
+    <ellipse cx="0" cy="-18" rx="24" ry="8" fill="#50A6EE"/>
+    <text x="0" y="12" font-size="13" fill="#FFFFFF" text-anchor="middle">SQL</text>
+  </g>
+  <text x="1075" y="530" font-size="15" fill="#3C3489">Azure SQL Database · appdb (free offer)</text>
+  <text x="1075" y="549" font-size="13" fill="#A32D2D">firewall 0.0.0.0-255.255.255.255 (vulnerable)</text>
+  <text x="1075" y="567" font-size="13" fill="#534AB7">Entra-only auth + admin IP (hardened)</text>
+
+  <!-- ===================== Identities & automation ===================== -->
+  <rect x="440" y="650" width="500" height="310" rx="12" fill="#FFF8EC" stroke="#854F0B"/>
+  <text x="460" y="678" font-size="15" fill="#633806">Managed identities</text>
+
+  <g transform="translate(520,736)">
+    <rect x="-24" y="-30" width="48" height="60" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="1.5"/>
+    <rect x="-8" y="-26" width="16" height="5" rx="2" fill="#854F0B"/>
+    <circle cx="0" cy="-5" r="8" fill="#854F0B"/>
+    <path d="M-14 22 C-14 8 -7 5 0 5 C7 5 14 8 14 22 Z" fill="#854F0B"/>
+  </g>
+  <text x="520" y="787" font-size="14" fill="#633806" text-anchor="middle">id-web</text>
+  <text x="520" y="804" font-size="12" fill="#854F0B" text-anchor="middle">attached to vm-web</text>
+
+  <g transform="translate(690,736)">
+    <rect x="-24" y="-30" width="48" height="60" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="1.5"/>
+    <rect x="-8" y="-26" width="16" height="5" rx="2" fill="#854F0B"/>
+    <circle cx="0" cy="-5" r="8" fill="#854F0B"/>
+    <path d="M-14 22 C-14 8 -7 5 0 5 C7 5 14 8 14 22 Z" fill="#854F0B"/>
+  </g>
+  <text x="690" y="787" font-size="14" fill="#633806" text-anchor="middle">id-automation</text>
+  <text x="690" y="804" font-size="12" fill="#854F0B" text-anchor="middle">maintenance identity</text>
+
+  <g transform="translate(860,736)">
+    <rect x="-24" y="-30" width="48" height="60" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="-8" y="-26" width="16" height="5" rx="2" fill="#854F0B"/>
+    <circle cx="0" cy="-5" r="8" fill="#854F0B"/>
+    <path d="M-14 22 C-14 8 -7 5 0 5 C7 5 14 8 14 22 Z" fill="#854F0B"/>
+  </g>
+  <text x="860" y="787" font-size="14" fill="#633806" text-anchor="middle">id-helpdesk</text>
+  <text x="860" y="804" font-size="12" fill="#854F0B" text-anchor="middle">vulnerable only</text>
+
+  <!-- Maintenance window -->
+  <rect x="465" y="846" width="450" height="100" rx="8" fill="#FFFFFF" stroke="#854F0B" stroke-dasharray="5 4"/>
+  <text x="485" y="872" font-size="14" fill="#633806">Maintenance window</text>
+  <text x="485" y="894" font-size="12" fill="#854F0B">ops attach id-automation to vm-web, run az CLI scripts</text>
+  <text x="485" y="912" font-size="12" fill="#854F0B">as that identity (status, patching), then detach it</text>
+  <text x="485" y="932" font-size="12" fill="#A32D2D">vulnerable: id-web can attach it too (VM write + assign)</text>
+
+  <!-- ===================== Monitoring ===================== -->
+  <rect x="970" y="650" width="550" height="310" rx="12" fill="#EEF6FD" stroke="#185FA5"/>
+  <text x="990" y="678" font-size="15" fill="#0C447C">Monitoring and governance</text>
+  <text x="990" y="697" font-size="13" fill="#185FA5">logs and alert in hardened mode, budget in both modes</text>
+
+  <!-- Log Analytics -->
+  <g transform="translate(1065,770)">
+    <rect x="-30" y="-26" width="60" height="52" rx="5" fill="#FFFFFF" stroke="#0078D4" stroke-width="2"/>
+    <rect x="-20" y="4" width="9" height="14" fill="#0078D4"/>
+    <rect x="-5" y="-6" width="9" height="24" fill="#0078D4"/>
+    <rect x="10" y="-14" width="9" height="32" fill="#50A6EE"/>
+  </g>
+  <text x="1065" y="820" font-size="14" fill="#0C447C" text-anchor="middle">Log Analytics</text>
+  <text x="1065" y="837" font-size="12" fill="#185FA5" text-anchor="middle">law-ehp</text>
+
+  <!-- Alert -->
+  <g transform="translate(1245,770)">
+    <polygon points="0,-28 30,24 -30,24" fill="#EF9F27"/>
+    <rect x="-3" y="-10" width="6" height="20" rx="2" fill="#FFFFFF"/>
+    <circle cx="0" cy="16" r="3" fill="#FFFFFF"/>
+  </g>
+  <text x="1245" y="820" font-size="14" fill="#0C447C" text-anchor="middle">Activity log alert</text>
+  <text x="1245" y="837" font-size="12" fill="#185FA5" text-anchor="middle">on roleAssignments/write</text>
+
+  <!-- Budget -->
+  <g transform="translate(1430,770)">
+    <circle r="27" fill="#3B6D11"/>
+    <circle r="21" fill="none" stroke="#C0DD97" stroke-width="2"/>
+    <text x="0" y="9" font-size="26" fill="#FFFFFF" text-anchor="middle">$</text>
+  </g>
+  <text x="1430" y="820" font-size="14" fill="#0C447C" text-anchor="middle">Budget alert</text>
+  <text x="1430" y="837" font-size="12" fill="#185FA5" text-anchor="middle">budget-ehp · 50% / 90%</text>
+
+  <text x="990" y="888" font-size="13" fill="#185FA5">Diagnostic settings → Log Analytics:</text>
+  <text x="990" y="907" font-size="13" fill="#185FA5">Key Vault, blob services, SQL audit events</text>
+  <text x="990" y="934" font-size="13" fill="#185FA5">VM auto-shutdown every day at 23:00 (DevTest Labs schedule)</text>
+
+  <!-- ===================== Connections ===================== -->
+  <!-- Internet: attacker -> public storage (anonymous HTTPS) -->
+  <path d="M185 232 H285 V168 H1030 V250" fill="none" stroke="#A32D2D" stroke-width="2" stroke-dasharray="8 5"/>
+  <polygon points="1023,246 1037,246 1030,257" fill="#A32D2D"/>
+  <text x="850" y="192" font-size="13" fill="#A32D2D" text-anchor="middle">anonymous HTTPS (blob listing)</text>
+  <!-- attacker -> public IP (SSH) -->
+  <path d="M185 262 H285 V420 H346" fill="none" stroke="#A32D2D" stroke-width="2" stroke-dasharray="8 5"/>
+  <polygon points="343,413 343,427 353,420" fill="#A32D2D"/>
+  <!-- public IP -> NIC -> VM, VM - disk -->
+  <line x1="402" y1="420" x2="492" y2="420" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="490,413 490,427 501,420" fill="#5E5E5E"/>
+  <line x1="558" y1="420" x2="654" y2="420" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="652,413 652,427 663,420" fill="#5E5E5E"/>
+  <line x1="736" y1="420" x2="840" y2="420" stroke="#5E5E5E" stroke-width="2"/>
+  <!-- VM -> IMDS -->
+  <line x1="700" y1="510" x2="700" y2="524" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="693,522 707,522 700,531" fill="#5E5E5E"/>
+  <!-- laptop -> subscription (ARM API) -->
+  <line x1="200" y1="555" x2="310" y2="555" stroke="#5E5E5E" stroke-width="2"/>
+  <polygon points="308,548 308,562 319,555" fill="#5E5E5E"/>
+  <!-- id-automation -> maintenance note -->
+  <line x1="690" y1="812" x2="690" y2="846" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- ===================== Legend ===================== -->
+  <line x1="40" y1="1035" x2="80" y2="1035" stroke="#A32D2D" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="90" y="1040" font-size="13" fill="#444444">Internet exposure (vulnerable mode)</text>
+  <line x1="340" y1="1035" x2="380" y2="1035" stroke="#5E5E5E" stroke-width="2"/>
+  <text x="390" y="1040" font-size="13" fill="#444444">Network / management path</text>
+  <line x1="600" y1="1035" x2="640" y2="1035" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="650" y="1040" font-size="13" fill="#444444">Identity used by a resource</text>
+  <text x="1560" y="1040" font-size="13" fill="#5E5E5E" text-anchor="end">* = random suffix added by Terraform for globally unique names</text>
+</svg>
