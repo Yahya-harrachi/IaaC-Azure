@@ -1,0 +1,124 @@
+# Prowler mutelist for the EHP lab.
+# A muted finding is still in the results (status FAIL, muted = true); the
+# dashboard shows it under "Muted" instead of "Failed". We mute ONLY:
+#   1. subscription-level settings we are not allowed to change (resource-group Owner), and
+#   2. controls that need a paid service (accepted risk, the lab must stay free).
+# Every entry says why. Nothing that the lab itself can fix is muted.
+Mutelist:
+  Accounts:
+    "*":
+      Checks:
+        "defender_*":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. Microsoft Defender plans are also paid."
+        "iam_subscription_owners_between_2_and_3":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (school tenant administrators)"
+        "iam_role_user_access_admin_restricted":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (school tenant administrators)"
+        "monitor_diagnostic_settings_exists":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (subscription activity log export)"
+        "monitor_diagnostic_setting_with_appropriate_categories":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (subscription activity log export)"
+        "network_watcher_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (Network Watcher lives in NetworkWatcherRG; flow logs are also paid)"
+        "network_flow_log_captured_sent":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (Network Watcher lives in NetworkWatcherRG; flow logs are also paid)"
+        "network_flow_log_more_than_90_days":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "OUT OF SCOPE - subscription-level setting owned by the subscription owner; a resource-group Owner cannot change it. (Network Watcher lives in NetworkWatcherRG; flow logs are also paid)"
+        "keyvault_private_endpoints":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (private endpoint, about 7 USD/month each). Compensating control: firewall default Deny + VNet service endpoint."
+        "storage_ensure_private_endpoints_in_storage_accounts":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (private endpoint, about 7 USD/month each). Compensating control: firewall default Deny + VNet service endpoint."
+        "storage_account_public_network_access_disabled":
+          Regions:
+            - "*"
+          Resources:
+            - "stehpdata.*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (private endpoint). The data account keeps public network ON but with firewall default Deny: only the VM subnet and the admin IP."
+        "storage_geo_redundant_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (GRS costs about twice LRS; free tier = LRS)."
+        "vm_backup_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (Azure Backup protected instance fee). The VM is rebuilt from Terraform."
+        "vm_jit_access_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (requires Microsoft Defender for Servers / SQL). Compensating control: SSH and SQL only from the admin IP."
+        "sqlserver_microsoft_defender_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (requires Microsoft Defender for Servers / SQL). Compensating control: SSH and SQL only from the admin IP."
+        "sqlserver_va_*":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (requires Microsoft Defender for Servers / SQL). Compensating control: SSH and SQL only from the admin IP."
+        "network_bastion_host_exists":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (Azure Bastion / DDoS Protection). Compensating control: SSH only from the admin IP."
+        "network_vnet_ddos_protection_enabled":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (Azure Bastion / DDoS Protection). Compensating control: SSH only from the admin IP."
+        "vm_ensure_using_approved_images":
+          Regions:
+            - "*"
+          Resources:
+            - "*"
+          Description: "ACCEPTED RISK - needs a paid service that is not in the free tier (custom image gallery storage). The VM uses the official Canonical image, configured by cloud-init from Terraform."

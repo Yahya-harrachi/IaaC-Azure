@@ -27,7 +27,8 @@ def main():
     for f in findings:
         res = (f.get("resources") or [{}])[0]
         rows.append({
-            "status": (f.get("status_code") or "").upper(),
+            # Muted findings (scripts/prowler-mutelist.yaml) are "Suppressed" in OCSF.
+            "status": "MUTED" if f.get("status") == "Suppressed" else (f.get("status_code") or "").upper(),
             "severity": (f.get("severity") or "").lower(),
             "check": f.get("metadata", {}).get("event_code", ""),
             "service": res.get("group", {}).get("name", "") or f.get("finding_info", {}).get("type", ""),
@@ -43,7 +44,7 @@ def main():
     print(f"# Prowler results: {mode} mode\n")
     print(f"Source: `{path}`\n")
     print("| Status | Findings |\n|---|---|")
-    for s in ("FAIL", "PASS", "MANUAL", "MUTED"):
+    for s in ("FAIL", "PASS", "MANUAL", "MUTED"):  # MUTED = accepted / out of scope
         if status.get(s):
             print(f"| {s} | {status[s]} |")
     print(f"| **Total** | **{len(rows)}** |\n")
@@ -82,15 +83,19 @@ def compliance(directory):
                 "desc": r.get("REQUIREMENTS_DESCRIPTION") or r.get("REQUIREMENTS_NAME", ""),
                 "section": r.get("REQUIREMENTS_ATTRIBUTES_SECTION", ""),
                 "status": set(), "checks": set()})
-            req["status"].add(r["STATUS"])
-            if r["STATUS"] == "FAIL":
+            # A muted failure (scripts/prowler-mutelist.yaml) counts as MUTED, not FAIL.
+            status = "MUTED" if r["STATUS"] == "FAIL" and r.get("MUTED", "").lower() == "true" else r["STATUS"]
+            req["status"].add(status)
+            if status == "FAIL":
                 req["checks"].add(r["CHECKID"])
         fail = {k: v for k, v in reqs.items() if "FAIL" in v["status"]}
-        passed = sum(1 for v in reqs.values() if "FAIL" not in v["status"] and "PASS" in v["status"])
+        muted = {k: v for k, v in reqs.items() if "FAIL" not in v["status"] and "MUTED" in v["status"]}
+        passed = sum(1 for v in reqs.values() if "FAIL" not in v["status"] and "MUTED" not in v["status"] and "PASS" in v["status"])
         name = rows[0].get("NAME") or rows[0].get("FRAMEWORK") or os.path.basename(path)
         print(f"## Compliance: {name}\n")
         print(f"Requirements evaluated: {len(reqs)} · FAIL: {len(fail)} · PASS: {passed} · "
-              f"other (manual / no resource): {len(reqs) - len(fail) - passed}\n")
+              f"MUTED (accepted / out of scope): {len(muted)} · "
+              f"other (manual / no resource): {len(reqs) - len(fail) - passed - len(muted)}\n")
         print("| Requirement | Section | Description | Failed checks |\n|---|---|---|---|")
         def key(k):
             return [int(p) if p.isdigit() else p for p in k.replace(".", " ").split()]

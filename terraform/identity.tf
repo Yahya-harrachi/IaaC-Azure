@@ -146,6 +146,24 @@ resource "azurerm_role_assignment" "deployer_kv_secrets" {
   principal_id         = local.deployer_object_id
 }
 
+# Hardened: creates the encryption key and its rotation policy.
+resource "azurerm_role_assignment" "deployer_kv_crypto" {
+  count                = local.hardened ? 1 : 0
+  scope                = azurerm_key_vault.lab.id
+  role_definition_name = "Key Vault Crypto Officer"
+  principal_id         = local.deployer_object_id
+}
+
+# Key Vault RBAC is separate from the storage roles below: the encryption key
+# must exist before the storage accounts are created.
+resource "time_sleep" "kv_rbac" {
+  create_duration = local.hardened ? "90s" : "0s"
+
+  triggers = {
+    kv = join(",", concat(azurerm_role_assignment.deployer_kv_secrets[*].id, azurerm_role_assignment.deployer_kv_crypto[*].id))
+  }
+}
+
 # RBAC changes take a little while to apply; wait before touching the data plane.
 resource "time_sleep" "rbac_propagation" {
   create_duration = "90s"
@@ -153,6 +171,34 @@ resource "time_sleep" "rbac_propagation" {
   triggers = {
     blob_public = azurerm_role_assignment.deployer_blob_public.id
     blob_data   = azurerm_role_assignment.deployer_blob_data.id
-    kv          = join(",", azurerm_role_assignment.deployer_kv_secrets[*].id)
   }
+}
+
+############################################
+# HARDENED: CIS asks for a custom role that administers resource locks,
+# given to the administrators (here the deployer).
+############################################
+
+resource "azurerm_role_definition" "lock_admin" {
+  count       = local.hardened ? 1 : 0
+  name        = "EHP Lock Administrator (${local.suffix})"
+  scope       = local.rg_id
+  description = "Can create and remove resource locks, nothing else."
+
+  permissions {
+    actions = [
+      "Microsoft.Authorization/locks/*",
+      "Microsoft.Resources/subscriptions/resourceGroups/read",
+    ]
+    not_actions = []
+  }
+
+  assignable_scopes = [local.rg_id]
+}
+
+resource "azurerm_role_assignment" "deployer_lock_admin" {
+  count              = local.hardened ? 1 : 0
+  scope              = local.rg_id
+  role_definition_id = azurerm_role_definition.lock_admin[0].role_definition_resource_id
+  principal_id       = local.deployer_object_id
 }

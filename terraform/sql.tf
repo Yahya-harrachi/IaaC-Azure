@@ -27,6 +27,16 @@ resource "azurerm_mssql_server" "lab" {
 
   public_network_access_enabled = true
 
+  # HARDENED: the server identity unwraps the TDE key (encryption.tf).
+  dynamic "identity" {
+    for_each = local.hardened ? [1] : []
+    content {
+      type         = "UserAssigned"
+      identity_ids = [azurerm_user_assigned_identity.encryption[0].id]
+    }
+  }
+  primary_user_assigned_identity_id = local.hardened ? azurerm_user_assigned_identity.encryption[0].id : null
+
   # The Terraform user is the Entra ID admin of the server (used later to seed
   # the database and to create the database user for id-web).
   azuread_administrator {
@@ -34,6 +44,11 @@ resource "azurerm_mssql_server" "lab" {
     object_id                   = local.deployer_object_id
     tenant_id                   = local.tenant_id
     azuread_authentication_only = local.hardened
+  }
+
+  # The TDE key is managed by azurerm_mssql_server_transparent_data_encryption.
+  lifecycle {
+    ignore_changes = [transparent_data_encryption_key_vault_key_id]
   }
 }
 
@@ -126,6 +141,8 @@ resource "azurerm_mssql_server_extended_auditing_policy" "lab" {
   count                  = local.hardened ? 1 : 0
   server_id              = azurerm_mssql_server.lab.id
   log_monitoring_enabled = true
+  # CIS: keep audit records more than 90 days.
+  retention_in_days = 120
 }
 
 resource "azurerm_monitor_diagnostic_setting" "sql_audit" {
@@ -139,4 +156,17 @@ resource "azurerm_monitor_diagnostic_setting" "sql_audit" {
   }
 
   depends_on = [azurerm_mssql_server_extended_auditing_policy.lab]
+}
+
+############################################
+# HARDENED: Transparent Data Encryption with our own Key Vault key
+############################################
+
+resource "azurerm_mssql_server_transparent_data_encryption" "lab" {
+  count                 = local.hardened ? 1 : 0
+  server_id             = azurerm_mssql_server.lab.id
+  key_vault_key_id      = azurerm_key_vault_key.cmk[0].id
+  auto_rotation_enabled = true
+
+  depends_on = [time_sleep.cmk_rbac]
 }

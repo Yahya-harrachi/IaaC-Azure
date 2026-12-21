@@ -37,7 +37,9 @@ resource "azurerm_network_security_group" "web" {
     destination_address_prefix = "*"
   }
 
-  # The public website (nginx) is meant to be reachable in both modes.
+  # VULNERABLE: the website is open to the whole internet.
+  # HARDENED:   only the admin/auditor IP (a public site would sit behind a WAF,
+  #             which is not free).
   security_rule {
     name                       = "allow-http"
     priority                   = 110
@@ -46,7 +48,7 @@ resource "azurerm_network_security_group" "web" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "80"
-    source_address_prefix      = "Internet"
+    source_address_prefix      = local.vulnerable ? "Internet" : local.allowed_cidr
     destination_address_prefix = "*"
   }
 }

@@ -83,7 +83,7 @@ resource "azurerm_key_vault_secret" "app_api_key" {
 
   depends_on = [
     azurerm_key_vault_access_policy.deployer,
-    time_sleep.rbac_propagation,
+    time_sleep.kv_rbac,
   ]
 }
 

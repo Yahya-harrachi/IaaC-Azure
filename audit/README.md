@@ -6,6 +6,7 @@ This folder documents the audit of the Azure lab: what was run, on what scope, w
 |---|---|---|---|
 | 1 | Automated audit of vulnerabilities and misconfigurations with **Prowler** | Prowler (script) | [01-prowler-vulnerable.md](01-prowler-vulnerable.md) |
 | 2 | **Manual pentest**: website source, public container, SSH key, VM, secrets, database | the student | [02-manual-pentest.md](02-manual-pentest.md) |
+| 3 | **Hardening** (`MODE=hardened`) and Prowler re-scan: 75 → 0 failed, CIS 45 → 0 | Terraform + Prowler | [03-hardening.md](03-hardening.md) |
 
 Prowler is the only automated tool used in this project.
 
@@ -23,6 +24,8 @@ Every finding is classified with the same four labels across tools:
 | **Subscription** | A subscription-wide setting outside the lab resource group (managed by the subscription owner) |
 | **Cost** | A control that needs a paid service (customer-managed keys, private endpoints, Defender plans, Bastion…). The lab is limited to the free tier, so these are documented as accepted risks |
 | **Context** | Expected for this workload or not relevant (e.g. HTTP open on a public web server) |
+
+In Prowler, the **Subscription** and **Cost** findings are muted with [scripts/prowler-mutelist.yaml](../scripts/prowler-mutelist.yaml) (each entry has its reason). They stay in the raw results and show as "Muted" in the dashboard.
 
 ## Scope and rules of engagement
 

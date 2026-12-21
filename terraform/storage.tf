@@ -14,11 +14,50 @@ resource "azurerm_storage_account" "public" {
 
   https_traffic_only_enabled = true
 
+  depends_on = [time_sleep.cmk_rbac]
+
   # VULNERABLE: anonymous access allowed + shared keys enabled.
   # HARDENED:   no anonymous access, Entra ID only, firewall.
   allow_nested_items_to_be_public = local.vulnerable
   shared_access_key_enabled       = local.vulnerable
   default_to_oauth_authentication = local.hardened
+
+  # HARDENED: nothing in this account needs the internet any more (no blobs).
+  public_network_access_enabled = local.vulnerable
+
+  # HARDENED: encrypted with our own Key Vault key (encryption.tf) + a second
+  # layer of encryption at the infrastructure level (set at creation).
+  infrastructure_encryption_enabled = local.hardened
+
+  dynamic "identity" {
+    for_each = local.hardened ? [1] : []
+    content {
+      type         = "UserAssigned"
+      identity_ids = [azurerm_user_assigned_identity.encryption[0].id]
+    }
+  }
+
+  dynamic "customer_managed_key" {
+    for_each = local.hardened ? [1] : []
+    content {
+      key_vault_key_id          = azurerm_key_vault_key.cmk[0].versionless_id
+      user_assigned_identity_id = azurerm_user_assigned_identity.encryption[0].id
+    }
+  }
+
+  # HARDENED: SMB (file shares) only with the strongest channel encryption.
+  dynamic "share_properties" {
+    for_each = local.hardened ? [1] : []
+    content {
+      smb {
+        channel_encryption_type = ["AES-256-GCM"]
+      }
+      # Deleted file shares can be restored for 7 days.
+      retention_policy {
+        days = 7
+      }
+    }
+  }
 
   # Only sent in hardened mode: an "Allow" rule set with no rules is stored by
   # Azure as "no rules", which would show as a change on every plan.
@@ -33,6 +72,8 @@ resource "azurerm_storage_account" "public" {
   }
 
   blob_properties {
+    versioning_enabled = local.hardened
+
     dynamic "delete_retention_policy" {
       for_each = local.hardened ? [1] : []
       content {
@@ -99,9 +140,45 @@ resource "azurerm_storage_account" "data" {
   https_traffic_only_enabled      = true
   allow_nested_items_to_be_public = false
 
+  depends_on = [time_sleep.cmk_rbac]
+
   # VULNERABLE: shared keys on (anyone with listKeys or the connection string reads everything).
   shared_access_key_enabled       = local.vulnerable
   default_to_oauth_authentication = local.hardened
+
+  # HARDENED: encrypted with our own Key Vault key (encryption.tf) + a second
+  # layer of encryption at the infrastructure level (set at creation).
+  infrastructure_encryption_enabled = local.hardened
+
+  dynamic "identity" {
+    for_each = local.hardened ? [1] : []
+    content {
+      type         = "UserAssigned"
+      identity_ids = [azurerm_user_assigned_identity.encryption[0].id]
+    }
+  }
+
+  dynamic "customer_managed_key" {
+    for_each = local.hardened ? [1] : []
+    content {
+      key_vault_key_id          = azurerm_key_vault_key.cmk[0].versionless_id
+      user_assigned_identity_id = azurerm_user_assigned_identity.encryption[0].id
+    }
+  }
+
+  # HARDENED: SMB (file shares) only with the strongest channel encryption.
+  dynamic "share_properties" {
+    for_each = local.hardened ? [1] : []
+    content {
+      smb {
+        channel_encryption_type = ["AES-256-GCM"]
+      }
+      # Deleted file shares can be restored for 7 days.
+      retention_policy {
+        days = 7
+      }
+    }
+  }
 
   dynamic "network_rules" {
     for_each = local.hardened ? [1] : []
@@ -147,4 +224,25 @@ resource "azurerm_storage_blob" "customers_csv" {
   content_md5          = filemd5("${path.module}/files/customers.csv")
 
   depends_on = [time_sleep.rbac_propagation]
+}
+
+############################################
+# HARDENED: access keys must be rotated every 90 days (key policy).
+# azurerm has no argument for it, so it is set with a PATCH through azapi.
+############################################
+
+resource "azapi_resource_action" "storage_key_policy" {
+  for_each = local.hardened ? {
+    public = azurerm_storage_account.public.id
+    data   = azurerm_storage_account.data.id
+  } : {}
+
+  type        = "Microsoft.Storage/storageAccounts@2023-05-01"
+  resource_id = each.value
+  method      = "PATCH"
+  body = {
+    properties = {
+      keyPolicy = { keyExpirationPeriodInDays = 90 }
+    }
+  }
 }

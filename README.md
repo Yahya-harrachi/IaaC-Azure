@@ -40,7 +40,7 @@ make plan   MODE=vulnerable
 make deploy MODE=vulnerable   # build the vulnerable lab
 make seed                     # tables + fake data in appdb (needs sqlcmd: brew install sqlcmd)
 make audit-prowler            # Prowler scan -> reports/<mode>/prowler/ (needs: brew install prowler)
-make dashboard                # browse the last scan on http://127.0.0.1:11666
+make dashboard                # browse the last scan on http://127.0.0.1:11666 (MODE=hardened for the hardened one)
 make destroy && make deploy MODE=hardened && make seed   # remediated version (your public IP is auto-detected)
 make destroy
 ```

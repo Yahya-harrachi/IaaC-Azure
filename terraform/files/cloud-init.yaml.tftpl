@@ -19,8 +19,10 @@ write_files:
         <h1>Atlas Retail</h1>
         <p>Customer portal - EHP cloud security lab. All data on this site is fictional.</p>
         <p>Status: online</p>
+%{ if leak_hint ~}
         <!-- TODO before go-live: deployment notes + on-call SSH key are still in
              ${public_storage}.blob.core.windows.net/backups (move them!) -->
+%{ endif ~}
       </body>
       </html>
 

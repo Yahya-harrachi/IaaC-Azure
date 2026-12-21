@@ -9,6 +9,10 @@
 #   ./scripts/audit-prowler.sh            mode read from Terraform (vulnerable/hardened)
 #   ./scripts/audit-prowler.sh hardened   force the label
 #
+# scripts/prowler-config.yaml    Prowler defaults + our approved VM size
+# scripts/prowler-mutelist.yaml  findings we cannot fix (subscription-level or
+#                                paid services), shown as MUTED, each with its reason
+#
 # Output: reports/<mode>/prowler/<timestamp>/
 #   prowler-*.csv / .ocsf.json / .html     all findings (PASS + FAIL)
 #   compliance/*.csv                       CIS Azure 4.0 and MITRE ATT&CK mappings
@@ -35,6 +39,8 @@ prowler azure \
   --subscription-id "$SUB_ID" \
   --azure-resource-group "$RG" \
   --excluded-service entra \
+  --config-file scripts/prowler-config.yaml \
+  --mutelist-file scripts/prowler-mutelist.yaml \
   --output-formats csv json-ocsf html \
   --output-directory "$OUT" \
   --output-filename "prowler-$MODE" \
@@ -47,6 +53,7 @@ for FW in cis_4.0_azure mitre_attack_azure; do
   echo "Compliance pass: $FW"
   prowler azure --az-cli-auth --subscription-id "$SUB_ID" \
     --azure-resource-group "$RG" --excluded-service entra \
+    --config-file scripts/prowler-config.yaml --mutelist-file scripts/prowler-mutelist.yaml \
     --compliance "$FW" --output-formats csv \
     --output-directory "$OUT/.compliance-$FW" --output-filename "prowler-$MODE" \
     --log-level CRITICAL --ignore-exit-code-3 --no-banner --no-color >/dev/null
